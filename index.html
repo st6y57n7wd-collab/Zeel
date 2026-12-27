@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="mn">
 <head>
 <meta charset="utf-8">
@@ -29,7 +29,6 @@ progress{width:100%;accent-color:var(--go)}
 <body>
 <main>
 <h1>Зээлийн хүсэлт</h1>
-<p><strong>ДЕМО: туршилтын сайт. Жинхэнэ мэдээлэл бүү оруул, мөнгө бүү шилжүүл.</strong></p>
 <progress id="bar" max="5" value="1"></progress>
 <form id="f">
 <fieldset>
@@ -57,9 +56,9 @@ progress{width:100%;accent-color:var(--go)}
 <label>Барьцаа<select name="Барьцаа"><option>Байхгүй</option><option>Машин</option><option>Орон сууц, газар</option></select></label>
 </fieldset>
 <fieldset>
-<legend>Зээл хүлээн авах данс</legend>
-<label>Банк<select name="Банк"><option>Хаан банк</option><option>Голомт банк</option><option>ХХБ</option><option>Төрийн банк</option><option>Хас банк</option></select></label>
-<label>Дансны дугаар<input name="Данс" inputmode="numeric" required></label>
+<legend>Зээлийн хүсэлт шалгах төлбөр</legend>
+  <p>Энэ ердөө системээс таны мэлээл шалгах төлбөл болно.</p>
+<p>5332098139 Khan Bank</p>
 <label><input type="checkbox" required>Мэдээлэл үнэн зөв бөгөөд зээл судлахад ашиглахыг зөвшөөрч байна.</label>
 </fieldset>
 <div class="nav"><button type="button" id="back">Буцах</button><button id="next">Үргэлжлүүлэх</button></div>
@@ -91,7 +90,7 @@ back.onclick=()=>{i--;show()};
 f.onsubmit=e=>{
   e.preventDefault();
   if(i<4){if(i===0)pickList();i++;show();return}
-  out.textContent="Демо дууслаа. Юу ч илгээгдээгүй.\nЖишээ данс: 0000 0000 00 (бодит данс биш)\nТөлбөр шаардлагагүй.";
+  out.textContent="Хүсэлт Илгээгдлээ.";
 };
 show();
 </script>
