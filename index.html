@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зээлийн хүсэлт</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--line:#c5d3cf;--go:#0b6e5b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b19;--card:#172724;--ink:#e6f0ed;--line:#36504a;--go:#2f9e86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}
+main{max-width:480px;margin:auto}
+form{background:var(--card);border-radius:14px;padding:20px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:1.25rem;font-weight:700;margin-bottom:8px}
+label{display:block;margin:14px 0 0}
+input,select,textarea{width:100%;padding:12px;margin-top:4px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{padding:12px 20px;font:inherit;border-radius:8px;border:1px solid var(--go);background:var(--go);color:#fff;cursor:pointer}
+#back{background:none;color:inherit}
+.nav{display:flex;justify-content:space-between;margin-top:20px}
+progress{width:100%;accent-color:var(--go)}
+.pick{border:1px solid var(--line);border-radius:10px;padding:20px;font-size:1.2rem;cursor:pointer}
+.pick input{width:auto;margin-right:12px}
+.pick:has(:checked){border-color:var(--go);box-shadow:0 0 0 2px var(--go)}
+#out{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Зээлийн хүсэлт</h1>
+<p><strong>ДЕМО: туршилтын сайт. Жинхэнэ мэдээлэл бүү оруул, мөнгө бүү шилжүүл.</strong></p>
+<progress id="bar" max="5" value="1"></progress>
+<form id="f">
+<fieldset>
+<legend>Алийг нь сонгох вэ?</legend>
+<label class="pick"><input type="radio" name="Сонголт" value="Гар утас" required>📱 Гар утас</label>
+<label class="pick"><input type="radio" name="Сонголт" value="Компьютер">💻 Компьютер</label>
+</fieldset>
+<fieldset>
+<legend>Загвараа сонгоно уу</legend>
+<div id="phones"></div>
+<div id="pcs"></div>
+</fieldset>
+<fieldset>
+<legend>Таны тухай</legend>
+<label>Овог, нэр<input name="Нэр" autocomplete="name" required></label>
+<label>Утас<input name="Утас" type="tel" pattern="[0-9]{8}" title="8 оронтой дугаар" required></label>
+<label>Нас<input name="Нас" type="number" min="18" max="80" required></label>
+<label>Хаяг (дүүрэг, сум)<input name="Хаяг" required></label>
+</fieldset>
+<fieldset>
+<legend>Орлого, өр төлбөр</legend>
+<label>Ажил эрхлэлт<select name="Ажил"><option>Цалинтай</option><option>Хувиараа</option><option>Тэтгэвэр</option><option>Ажилгүй</option></select></label>
+<label>Сарын орлого (₮)<input name="Орлого" type="number" min="0" required></label>
+<label>Одоо сард төлдөг зээл (₮)<input name="Зээлийн төлбөр" type="number" min="0" value="0" required></label>
+<label>Барьцаа<select name="Барьцаа"><option>Байхгүй</option><option>Машин</option><option>Орон сууц, газар</option></select></label>
+</fieldset>
+<fieldset>
+<legend>Зээл хүлээн авах данс</legend>
+<label>Банк<select name="Банк"><option>Хаан банк</option><option>Голомт банк</option><option>ХХБ</option><option>Төрийн банк</option><option>Хас банк</option></select></label>
+<label>Дансны дугаар<input name="Данс" inputmode="numeric" required></label>
+<label><input type="checkbox" required>Мэдээлэл үнэн зөв бөгөөд зээл судлахад ашиглахыг зөвшөөрч байна.</label>
+</fieldset>
+<div class="nav"><button type="button" id="back">Буцах</button><button id="next">Үргэлжлүүлэх</button></div>
+<p id="out" role="status"></p>
+</form>
+</main>
+<script>
+// Жишээ загвар, үнэ. Өөрийнхөөрөө солино.
+const PHONES = [["iPhone 17 Pro",5500000],["iPhone 17",4000000],["iPhone 16",3000000],["Samsung Galaxy S26",3500000],["Samsung Galaxy A56",1500000],["Xiaomi Redmi Note 15",900000]];
+const PCS = [["MacBook Air 13",4500000],["MacBook Pro 14",7500000],["Lenovo IdeaPad Slim 5",2500000],["Asus Vivobook 15",2000000],["HP Pavilion 15",2300000],["Суурин тоглоомын компьютер",4000000]];
+for(const [box,list] of [[phones,PHONES],[pcs,PCS]])
+  for(const [name,price] of list)
+    box.insertAdjacentHTML("beforeend",`<label class="pick"><input type="radio" name="Загвар" value="${name}" required>${name}<br><small>${price.toLocaleString()}₮</small></label>`);
+function pickList(){
+  const pc=f.querySelector('[value="Компьютер"]').checked;
+  for(const [box,off] of [[phones,pc],[pcs,!pc]]){
+    box.hidden=off;
+    box.querySelectorAll("input").forEach(x=>{x.disabled=off;if(off)x.checked=false});
+  }
+}
+const steps = [...document.querySelectorAll("fieldset")];
+let i = 0;
+function show(){
+  steps.forEach((s,n)=>{s.hidden=n!==i;s.disabled=n!==i});
+  bar.value=i+1; back.style.visibility=i?"visible":"hidden";
+  next.textContent=i===4?"Хүсэлт илгээх":"Үргэлжлүүлэх";
+}
+back.onclick=()=>{i--;show()};
+f.onsubmit=e=>{
+  e.preventDefault();
+  if(i<4){if(i===0)pickList();i++;show();return}
+  out.textContent="Демо дууслаа. Юу ч илгээгдээгүй.\nЖишээ данс: 0000 0000 00 (бодит данс биш)\nТөлбөр шаардлагагүй.";
+};
+show();
+</script>
+</body>
+</html>
